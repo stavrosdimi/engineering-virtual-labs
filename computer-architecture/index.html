@@ -1,1 +1,58 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Computer Architecture and Operating Systems | Virtual Engineering Laboratories</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f2f5f9;color:#15283c}header{background:#102a43;color:white;padding:clamp(2rem,6vw,5rem) max(5vw,1rem)}header p{color:#d5e5f4;max-width:68ch}h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.15;margin:.5rem 0}main{max-width:1200px;margin:auto;padding:2rem 1rem}nav a{color:inherit}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}article{background:white;border:1px solid #d9e2ec;border-radius:12px;padding:1.4rem}h2,h3{line-height:1.3}h3{margin:.4rem 0}a{color:#075ba7}a:focus-visible{outline:3px solid #e09d25;outline-offset:4px}article a{font-weight:650}small{color:#52667b}footer{padding:2rem;text-align:center;color:#52667b} .tag{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}</style></head><body><header><div class="tag">Engineering · Science · Technology</div><h1>Computer Architecture and Operating Systems</h1><p>Processor architecture, digital logic, memory systems and operating systems</p><p style="font-weight:600;margin-top:1rem">Stavros Dimitriou</p><nav><a href="../">← All subject areas</a></nav></header><main><h2>Interactive laboratories</h2><article><h3>Resources in development</h3><p>Published applications will appear here as they become available.</p></article></main><footer>Virtual Engineering Laboratories · Educational resources</footer></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Stavros Dimitriou">
+  <title>Computer Architecture and Operating Systems | Virtual Engineering Laboratories</title>
+  <link rel="stylesheet" href="../algorithms/lab.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb"><a href="../">← All subject areas</a></nav>
+      <p class="module">EEE_5_CAO · Level 5 · 2026–27</p>
+      <h1>Computer Architecture and Operating Systems</h1>
+      <p>Trace how a processor fetches and executes instructions, then investigate how memory access patterns and operating system policies affect performance.</p>
+      <p class="author">Stavros Dimitriou</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2>Computer architecture laboratories</h2>
+    <div class="cards">
+      <article>
+        <h3><a href="laboratory.html#alu">Arithmetic logic unit</a></h3>
+        <p>Perform fixed-width arithmetic and explain the difference between carry and signed overflow. Supports Lab 4.</p>
+      </article>
+      <article>
+        <h3><a href="laboratory.html#fetch">Clocked instruction fetch</a></h3>
+        <p>Advance one clock edge at a time and track changes to the program counter and instruction register. Supports Lab 5.</p>
+      </article>
+      <article>
+        <h3><a href="laboratory.html#pipeline">Pipeline dependencies</a></h3>
+        <p>Compare two instruction orderings and locate the cycle lost to a load-use dependency. Supports Lab 6, Activity B.</p>
+      </article>
+      <article>
+        <h3><a href="laboratory.html#cache">Cache mapping and locality</a></h3>
+        <p>Trace byte addresses through a direct-mapped cache and explain how nearby addresses can share a cache line. Supports the locality concepts in Lab 6, Activity C.</p>
+      </article>
+    </div>
+    <h2>Operating systems laboratories</h2>
+    <div class="cards">
+      <article>
+        <h3><a href="laboratory.html#scheduling">Processor scheduling</a></h3>
+        <p>Compare first-come, first-served and round-robin scheduling for the same workload.</p>
+      </article>
+      <article>
+        <h3><a href="laboratory.html#paging">Page replacement</a></h3>
+        <p>Trace page references and compare which pages are evicted by two replacement policies.</p>
+      </article>
+    </div>
+    <section aria-labelledby="study">
+      <h2 id="study">Using the laboratories</h2>
+      <p>Predict the result before running each experiment. Record the inputs, the observed trace and an explanation in your electronic logbook. Use the module’s Moodle area for the scheduled practicals, required evidence and assessment instructions.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Virtual Engineering Laboratories</div></footer>
+</body>
+</html>

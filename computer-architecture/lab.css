@@ -1,0 +1,16 @@
+.checkbox { display: flex; align-items: center; gap: .55rem; }
+.checkbox input { width: 1.2rem; min-height: 0; height: 1.2rem; margin: 0; }
+button:disabled { opacity: .65; cursor: default; }
+.workload { max-width: 38rem; }
+.workload input { max-width: 9rem; }
+.table-wrap[tabindex] { scroll-margin: 1rem; }
+.trace th, .trace td { white-space: nowrap; }
+.held { background: #fff0d4; font-weight: 700; }
+.reading li + li { margin-top: .4rem; }
+.timeline { display: flex; width: max-content; list-style: none; margin: .25rem 0; padding: 0; }
+.slice { flex: 0 0 calc(var(--duration) * 3.5rem); padding: .25rem .15rem; border: 1px solid #9eb2c5; border-radius: 3px; text-align: center; white-space: nowrap; }
+.slice span { display: block; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.slice.p1 { background: #dceefa; }
+.slice.p2 { background: #e1f0e1; }
+.slice.p3 { background: #ffeacc; }
+.slice.idle { background: #edf0f3; }

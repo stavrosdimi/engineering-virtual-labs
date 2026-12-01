@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Stavros Dimitriou">
+  <title>Interactive Laboratories | EEE_5_CAO</title>
+  <link rel="stylesheet" href="../algorithms/lab.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to experiments</a>
+  <header class="masthead">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb"><a href="./">← Computer Architecture and Operating Systems</a></nav>
+      <p class="module">EEE_5_CAO · Level 5 · 2026–27</p>
+      <h1>Interactive laboratories</h1>
+      <p class="author">Stavros Dimitriou</p>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <nav class="contents" aria-label="Experiments">
+      <ul>
+        <li><a href="#alu">Arithmetic logic unit</a></li>
+        <li><a href="#fetch">Instruction fetch</a></li>
+        <li><a href="#pipeline">Pipeline dependencies</a></li>
+        <li><a href="#cache">Cache mapping</a></li>
+        <li><a href="#scheduling">Processor scheduling</a></li>
+        <li><a href="#paging">Page replacement</a></li>
+      </ul>
+    </nav>
+    <noscript><p class="feedback">Enable JavaScript in your browser to run the experiments.</p></noscript>
+
+    <section class="experiment" id="alu" aria-labelledby="alu-title">
+      <h2 id="alu-title">Arithmetic logic unit (ALU)</h2>
+      <p>An <var>n</var>-bit ALU keeps the lowest <var>n</var> bits of the result. <strong>N</strong> is the most significant result bit and <strong>Z</strong> indicates a zero result. For arithmetic, <strong>C</strong> indicates carry-out for addition or no borrow for subtraction. <strong>V</strong> indicates that the exact signed result lies outside the two’s complement range.</p>
+      <math display="block"><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≤</mo><mi>x</mi><mo>≤</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>
+      <p>Here <var>x</var> is a signed value representable in <var>n</var> bits. Predict the result and flags for 4-bit addition of 7 and 1. Then repeat with 15 and 1, interpreting 15 as the bit pattern <code>1111</code>.</p>
+      <form id="alu-form">
+        <div class="fields">
+          <p><label for="width">Word width</label><select id="width" name="width"><option value="4">4 bits</option><option value="8">8 bits</option></select></p>
+          <p><label for="operation">Operation</label><select id="operation" name="operation"><option>ADD</option><option>SUB</option><option>AND</option><option>OR</option><option>XOR</option></select></p>
+          <p><label for="left">Operand A</label><input id="left" name="left" value="7" maxlength="12" required aria-describedby="alu-inputs" autocomplete="off"></p>
+          <p><label for="right">Operand B</label><input id="right" name="right" value="1" maxlength="12" required aria-describedby="alu-inputs" autocomplete="off"></p>
+        </div>
+        <p id="alu-inputs">Enter unsigned decimal, hexadecimal (for example <code>0xF</code>) or binary (for example <code>0b1111</code>) within the selected width. Negative decimal values are accepted within the signed range.</p>
+        <button type="submit">Calculate result</button>
+      </form>
+      <p class="feedback" id="alu-status" role="status">Calculate a result to see the stored bit pattern and flags.</p>
+      <div id="alu-output"></div>
+      <details><summary>Interpret the result</summary><p>In 4 bits, adding 7 and 1 gives <code>1000</code>, with C = 0 and V = 1. Adding 15 and 1 gives <code>0000</code>, with C = 1 and V = 0. The first result exceeds the signed range. In the second case, <code>1111</code> represents −1 when interpreted as signed.</p></details>
+    </section>
+
+    <section class="experiment" id="fetch" aria-labelledby="fetch-title">
+      <h2 id="fetch-title">Clocked instruction fetch</h2>
+      <p>The program counter (PC) holds the address of the next instruction. The instruction register (IR) holds the most recently fetched instruction. The model uses fixed four-byte instructions and separate address, read and latch steps. At the latch step, the IR receives the fetched instruction and the PC advances by four bytes.</p>
+      <p>Predict the PC and IR after the third enabled edge. Then clear clock enable for one edge during the second fetch and identify which registers change.</p>
+      <p>Instruction memory <code>0x00 LOAD</code>, <code>0x04 ADD</code>, <code>0x08 STORE</code>. The model stops after the third fetch.</p>
+      <label class="checkbox"><input id="clock-enable" type="checkbox" checked> Clock enable</label>
+      <div class="actions">
+        <button id="clock-step" type="button">Advance one edge</button>
+        <button id="clock-reset" type="button" class="secondary">Reset fetch</button>
+      </div>
+      <p class="feedback" id="fetch-status" role="status">Ready. The next enabled edge copies the PC to the memory address register.</p>
+      <div id="fetch-output"></div>
+      <details><summary>Interpret the trace</summary><p>After three enabled edges, IR contains LOAD and PC is <code>0x04</code>. An edge with clock enable cleared preserves the phase and all register values. The memory address register (MAR) holds the requested address and the memory data register (MDR) holds the fetched value until the latch step.</p></details>
+    </section>
+
+    <section class="experiment" id="pipeline" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">Pipeline dependencies</h2>
+      <p>Model a single-issue, in-order pipeline with five stages. IF fetches the instruction, ID decodes it and reads its operands, EX executes or calculates an address, MEM performs any data memory access, and WB writes the result back. Each stage takes one cycle, with separate instruction and data memory paths and forwarding into EX. A load result is available at the end of MEM.</p>
+      <p>Predict the cycle count when ADD reads R1 from a load at memory address X. Repeat with an independent exclusive OR (XOR) between the load and the addition. Compare the cycles per instruction (CPI), including pipeline fill and drain.</p>
+      <math display="block"><mrow><mi mathvariant="normal">CPI</mi><mo>=</mo><mfrac><mi>C</mi><mi>I</mi></mfrac></mrow></math>
+      <p><var>C</var> is the number of elapsed cycles and <var>I</var> is the number of completed instructions.</p>
+      <form id="pipeline-form">
+        <div class="fields">
+          <p><label for="ordering">Instruction order</label><select id="ordering" name="ordering"><option value="dependent">LOAD → ADD → XOR</option><option value="independent">LOAD → XOR → ADD</option></select></p>
+        </div>
+        <div class="actions"><button type="submit">Show cycle trace</button></div>
+      </form>
+      <p class="feedback" id="pipeline-status" role="status">Show the trace to check your prediction.</p>
+      <div id="pipeline-output"></div>
+      <details><summary>Interpret the trace</summary><p>In the dependent sequence, the addition remains in ID for an extra cycle (ID*) and the following fetch is held (IF*). EX is idle in cycle 4. Moving XOR ahead of ADD fills that cycle with independent work. The two sequences complete in eight and seven cycles, respectively.</p></details>
+    </section>
+
+    <section class="experiment" id="cache" aria-labelledby="cache-title">
+      <h2 id="cache-title">Cache mapping and locality</h2>
+      <p>In this direct-mapped cache, each memory block maps to one cache line. The index selects that line, the tag identifies the memory block currently stored there, and the byte offset selects a position within the block. The cache starts empty for each run.</p>
+      <p>With four lines and four bytes per line, predict which references hit. Then change from four to eight lines and explain what changes for addresses <code>0x00</code> and <code>0x10</code>.</p>
+      <form id="cache-form">
+        <div class="fields">
+          <p><label for="lines">Number of cache lines</label><select id="lines" name="lines"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></p>
+          <p><label for="block">Bytes per line</label><select id="block" name="block"><option>4</option><option>8</option><option>16</option></select></p>
+        </div>
+        <p><label for="addresses">Byte addresses</label><input id="addresses" name="addresses" value="0x00 0x01 0x04 0x10 0x00 0x04" maxlength="320" required aria-describedby="address-format" autocomplete="off"></p>
+        <p id="address-format">Enter up to 32 addresses from 0 to 255, separated by spaces or commas. Decimal and <code>0x</code>-prefixed hexadecimal are accepted.</p>
+        <button type="submit">Trace cache accesses</button>
+      </form>
+      <p class="feedback" id="cache-status" role="status">Run the trace to see the cache outcome for each address.</p>
+      <div id="cache-output"></div>
+      <details><summary>Interpret the trace</summary><p>With four lines, <code>0x01</code> hits because the preceding access to <code>0x00</code> brought the same block into the cache. <code>0x10</code> then replaces the block containing <code>0x00</code> at index 0. Eight lines map the two blocks to different indices.</p></details>
+    </section>
+
+    <section class="experiment" id="scheduling" aria-labelledby="scheduling-title">
+      <h2 id="scheduling-title">Processor scheduling</h2>
+      <p>Compare first-come, first-served (FCFS) with round robin (RR) on one processor. Each process has one CPU burst. CPU time is measured in integer ticks, and context switching takes zero ticks in the model. Arrivals at the same time enter the queue in process order. At a quantum boundary, new arrivals enter before a process whose slice has expired rejoins the queue.</p>
+      <p>Predict when P2 first runs under each policy for the default workload. Then change the RR quantum and compare the mean response time and mean turnaround time. Response time is the time from arrival to first execution. Turnaround time is the time from arrival to completion.</p>
+      <form id="schedule-form">
+        <div class="table-wrap">
+          <table class="workload">
+            <caption>Process workload in ticks</caption>
+            <thead><tr><th scope="col">Process</th><th scope="col">Arrival (0–30)</th><th scope="col">CPU burst (1–30)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">P1</th><td><input type="number" name="arrival1" min="0" max="30" value="0" required aria-label="P1 arrival"></td><td><input type="number" name="burst1" min="1" max="30" value="6" required aria-label="P1 CPU burst"></td></tr>
+              <tr><th scope="row">P2</th><td><input type="number" name="arrival2" min="0" max="30" value="1" required aria-label="P2 arrival"></td><td><input type="number" name="burst2" min="1" max="30" value="3" required aria-label="P2 CPU burst"></td></tr>
+              <tr><th scope="row">P3</th><td><input type="number" name="arrival3" min="0" max="30" value="2" required aria-label="P3 arrival"></td><td><input type="number" name="burst3" min="1" max="30" value="2" required aria-label="P3 CPU burst"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fields">
+          <p><label for="quantum">Round-robin quantum (1–30 ticks)</label><input id="quantum" type="number" name="quantum" min="1" max="30" value="2" required></p>
+        </div>
+        <div class="actions"><button type="submit">Compare schedules</button></div>
+      </form>
+      <p class="feedback" id="schedule-status" role="status">Run the comparison to see both schedules.</p>
+      <div id="schedule-output"></div>
+      <details><summary>Interpret the comparison</summary><p>With the default workload, P2 first runs at tick 6 under FCFS and tick 2 under RR. A smaller quantum may provide an earlier first response for some processes while increasing the number of time slices.</p></details>
+    </section>
+
+    <section class="experiment" id="paging" aria-labelledby="paging-title">
+      <h2 id="paging-title">Page replacement</h2>
+      <p>Trace a single process whose pages occupy a fixed number of physical frames. A reference to an absent page causes a page fault. The model loads the page into an empty frame when possible. When all frames are full, first-in, first-out (FIFO) evicts the page loaded earliest and least recently used (LRU) evicts the page whose last reference was earliest.</p>
+      <p>Use three frames and predict which page is evicted on the first reference to page 4. Compare FIFO and LRU, then explain whether the fifth reference affects the choice of victim.</p>
+      <form id="paging-form">
+        <div class="fields">
+          <p><label for="policy">Replacement policy</label><select id="policy" name="policy"><option>FIFO</option><option>LRU</option></select></p>
+          <p><label for="frames">Number of frames</label><select id="frames" name="frames"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></p>
+        </div>
+        <p><label for="pages">Page references</label><input id="pages" name="pages" value="1 2 3 2 1 4 1 2" maxlength="320" required aria-describedby="page-format" autocomplete="off"></p>
+        <p id="page-format">Enter up to 32 decimal page numbers from 0 to 99, separated by spaces or commas.</p>
+        <button type="submit">Trace page references</button>
+      </form>
+      <p class="feedback" id="paging-status" role="status">Run the trace to see frame contents after each reference.</p>
+      <div id="paging-output"></div>
+      <details><summary>Interpret the trace</summary><p>When page 4 first arrives, FIFO evicts page 1 because it was loaded first. LRU evicts page 3 because it was used least recently. The fifth reference updates the recency of page 1 without changing when it was loaded.</p></details>
+    </section>
+
+    <section aria-labelledby="reading">
+      <h2 id="reading">Further reading</h2>
+      <ul class="reading">
+        <li><a href="https://support.arm.com/documentation/dui0801/l/Condition-Codes/Condition-flags?lang=en" target="_blank" rel="noopener noreferrer">Arm condition flags (opens in a new tab)</a></li>
+        <li><a href="https://notes.cs61c.org/content/caches-ii/direct-mapped/" target="_blank" rel="noopener noreferrer">UC Berkeley CS 61C notes on direct-mapped caches (opens in a new tab)</a></li>
+        <li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf" target="_blank" rel="noopener noreferrer">Operating Systems: Three Easy Pieces, scheduling (PDF, opens in a new tab)</a></li>
+        <li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf" target="_blank" rel="noopener noreferrer">Operating Systems: Three Easy Pieces, page replacement policies (PDF, opens in a new tab)</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="./">Computer Architecture and Operating Systems</a> · Virtual Engineering Laboratories</div></footer>
+</body>
+</html>
