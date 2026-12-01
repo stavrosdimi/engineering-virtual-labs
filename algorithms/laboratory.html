@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Stavros Dimitriou">
+  <title>EEE_5_DDA Interactive Laboratory | Virtual Engineering Laboratories</title>
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the experiments</a>
+  <header class="masthead">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb"><a href="./">← EEE_5_DDA subject page</a></nav>
+      <p class="module">EEE_5_DDA · 2026–27</p>
+      <h1>Discrete Mathematics, Data Structures and Algorithms Laboratory</h1>
+      <p>Predict each result, run the experiment and use the trace to explain any difference between your prediction and the observed result.</p>
+      <p class="author">Stavros Dimitriou</p>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <nav class="contents" aria-label="Experiments">
+      <ul>
+        <li><a href="#sets">Sets</a></li>
+        <li><a href="#linear">Stacks and queues</a></li>
+        <li><a href="#search-sort">Searching and sorting</a></li>
+        <li><a href="#indexes">Tree and hash indexes</a></li>
+        <li><a href="#graphs">Graph traversal</a></li>
+      </ul>
+    </nav>
+    <noscript><p>The experiments require JavaScript. Enable JavaScript and reload this page to run them.</p></noscript>
+
+    <section class="experiment" id="sets" aria-labelledby="sets-heading">
+      <h2 id="sets-heading">1. Sets and membership</h2>
+      <p>Two workshops maintain equipment registers. Each register is a set of unique asset IDs. The intersection identifies shared IDs. The union gives all distinct IDs across both registers.</p>
+      <p>Every member of set <math><mi>A</mi></math> belongs to set <math><mi>B</mi></math> exactly when <math><mi>A</mi><mo>⊆</mo><mi>B</mi></math>.</p>
+      <p id="sets-help">Enter up to 24 comma-separated integer IDs per field. Duplicates count once. Leave a field blank for the empty set.</p>
+      <form id="sets-form" aria-describedby="sets-help">
+        <div class="fields">
+          <p><label for="set-a">Workshop register A</label><input id="set-a" name="a" value="14, 21, 28, 35"></p>
+          <p><label for="set-b">Workshop register B</label><input id="set-b" name="b" value="21, 35, 42"></p>
+        </div>
+        <div class="actions"><button>Compare registers</button></div>
+      </form>
+      <div class="feedback" id="sets-output" role="status" aria-atomic="true"><p>Compare the registers to see the set operations.</p></div>
+      <p class="check"><strong>Check your reasoning.</strong> Try an empty register A. Explain why every element of A is also in B.</p>
+    </section>
+
+    <section class="experiment" id="linear" aria-labelledby="linear-heading">
+      <h2 id="linear-heading">2. Stacks and queues</h2>
+      <p>Apply each arrival to both data structures. A stack removes the most recent ticket (last in, first out). A queue removes the earliest waiting ticket (first in, first out).</p>
+      <form id="linear-form">
+        <div class="fields"><p><label for="ticket">Maintenance ticket ID</label><input id="ticket" name="ticket" value="T101" maxlength="16" aria-describedby="ticket-help"></p></div>
+        <p id="ticket-help">Use 1–16 letters, digits, hyphens or underscores. Keep up to 20 tickets in each structure.</p>
+        <div class="actions">
+          <button>Add ticket</button>
+          <button class="secondary" type="button" id="take-ticket">Remove next ticket</button>
+          <button class="secondary" type="reset">Clear both</button>
+        </div>
+      </form>
+      <div class="feedback" id="linear-output" role="status" aria-atomic="true">
+        <p>Stack (top first): empty.</p><p>Queue (front first): empty.</p>
+      </div>
+      <p class="check"><strong>Check your reasoning.</strong> Add T101, T102 and T103 in that order. Predict which ticket each structure will remove first. Explain which structure fits a service desk that handles tickets in order of arrival.</p>
+    </section>
+
+    <section class="experiment" id="search-sort" aria-labelledby="search-heading">
+      <h2 id="search-heading">3. Searching and sorting</h2>
+      <p>Sort a list of measured values using insertion sort and selection sort. Linear search examines the original list in input order. Binary search uses the sorted list and discards half of the remaining search interval at each unsuccessful probe.</p>
+      <p id="search-help">Enter 1–24 comma-separated integers and a single target. Sorting counts comparisons between values. Searching counts inspected positions. For repeated values, binary search may find a different occurrence.</p>
+      <form id="search-form" aria-describedby="search-help">
+        <div class="fields">
+          <p><label for="sample-list">Measured values</label><input id="sample-list" name="values" value="34, 13, 55, 21, 8, 3, 13"></p>
+          <p><label for="sample-target">Target value</label><input id="sample-target" name="target" value="55"></p>
+        </div>
+        <div class="actions"><button>Compare algorithms</button></div>
+      </form>
+      <div class="feedback" id="search-output" role="status" aria-atomic="true"><p>Run the comparison to view the probe counts.</p></div>
+      <details>
+        <summary>Sorting passes</summary>
+        <div id="sort-steps" class="table-wrap"></div>
+      </details>
+      <p class="check"><strong>Check your reasoning.</strong> Compare an already sorted list with the same values in reverse order. Explain when sorting once could be worthwhile before several searches.</p>
+    </section>
+
+    <section class="experiment" id="indexes" aria-labelledby="index-heading">
+      <h2 id="index-heading">4. Tree and hash indexes</h2>
+      <p>Build three indexes for a calibration register using the same unique IDs and insertion order. A binary search tree (BST) keeps smaller keys on the left and larger keys on the right. An AVL tree also uses rotations to keep the heights of the two subtrees at any node within one level of each other.</p>
+      <p>The hash index uses linear probing. For key <math><mi>k</mi></math> and a table of capacity <math><mi>m</mi></math>, the initial slot is the non-negative remainder given below.</p>
+      <math display="block"><mi>h</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>k</mi><mo lspace="0.35em" rspace="0.35em">mod</mo><mi>m</mi></math>
+      <p>On a collision, inspect the next slot and wrap from the last slot to slot 0. A tree probe visits one existing node. A hash probe inspects one slot, including the first empty slot on an unsuccessful lookup. Tree height counts levels, with height zero for an empty tree.</p>
+      <p id="index-help">Enter up to 24 comma-separated asset IDs in insertion order. Repeated IDs are ignored. Choose 2–31 hash slots, at least as many as the number of distinct IDs. Set the lower and upper limits of an inclusive audit range.</p>
+      <form id="index-form" aria-describedby="index-help">
+        <div class="fields">
+          <p><label for="asset-ids">Asset IDs</label><input id="asset-ids" name="ids" value="11, 18, 25, 32, 39"></p>
+          <p><label for="lookup-id">Lookup ID</label><input id="lookup-id" name="target" value="39"></p>
+          <p><label for="hash-capacity">Hash table capacity</label><input id="hash-capacity" name="capacity" value="7" inputmode="numeric"></p>
+          <p><label for="range-low">Lowest ID in audit</label><input id="range-low" name="low" value="18"></p>
+          <p><label for="range-high">Highest ID in audit</label><input id="range-high" name="high" value="32"></p>
+        </div>
+        <div class="actions"><button>Build and compare indexes</button></div>
+      </form>
+      <div class="feedback" id="index-output" role="status" aria-atomic="true"><p>Build the indexes to inspect the lookup traces and audit result.</p></div>
+      <details>
+        <summary>Tree nodes and hash slots</summary>
+        <div id="index-structure"></div>
+      </details>
+      <p class="check"><strong>Check your reasoning.</strong> Reverse the first three IDs or enter a sequence that triggers a double rotation. Change the hash capacity and compare the lookup probes. Explain why a hash slot order cannot provide a sorted audit directly.</p>
+    </section>
+
+    <section class="experiment" id="graphs" aria-labelledby="graphs-heading">
+      <h2 id="graphs-heading">5. Graph traversal</h2>
+      <p>Model an engineering network as an undirected, unweighted graph. Both searches visit neighbours in alphabetical order. Breadth-first search (BFS) explores successive distances from the start. Depth-first search (DFS) follows a branch before backtracking.</p>
+      <p id="graph-help">Enter links such as A-B, A-C between the fixed vertices A to F. Each link works in both directions. Leave the field blank to model six isolated vertices.</p>
+      <form id="graph-form" aria-describedby="graph-help">
+        <div class="fields">
+          <p><label for="edges">Network links</label><input id="edges" name="edges" value="A-B, A-C, B-D, D-E, C-E" maxlength="150"></p>
+          <p><label for="graph-start">Start vertex</label><select id="graph-start" name="start"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></p>
+          <p><label for="graph-goal">Destination vertex</label><select id="graph-goal" name="goal"><option>A</option><option>B</option><option>C</option><option>D</option><option selected>E</option><option>F</option></select></p>
+        </div>
+        <div class="actions"><button>Traverse network</button></div>
+      </form>
+      <div class="feedback" id="graph-output" role="status" aria-atomic="true"><p>Run both traversals to compare visit orders and routes.</p></div>
+      <div id="graph-adjacency" class="table-wrap"></div>
+      <p class="check"><strong>Check your reasoning.</strong> Remove the link C-E and repeat the experiment. Then choose F as the destination. Explain how the BFS result distinguishes a longer route from an unreachable vertex.</p>
+    </section>
+
+    <section aria-labelledby="practice-heading">
+      <h2 id="practice-heading">Continue in Java</h2>
+      <p>Use the module VLE for the Java practicals. Select one experiment and record its input, predicted result, observed result and an explanation of the trace before implementing or testing the equivalent algorithm.</p>
+      <p><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html" target="_blank" rel="noopener noreferrer">Java standard library collections reference (opens in a new tab)</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="./">Return to EEE_5_DDA</a></div></footer>
+</body>
+</html>
